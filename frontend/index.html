@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pominet 🌐</title>
+  <link rel="stylesheet" href="/frontend/style.css">
+</head>
+<body>
+  <header>
+    <h1>Pominet 🌸</h1>
+    <p>Ranking de Vtubers</p>
+  </header>
+
+  <section>
+    <table id="vtuberTable">
+      <thead>
+        <tr><th>Posición</th><th>Nombre</th><th>Rating</th><th>Descripción</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script>
+    async function loadVtubers() {
+      const res = await fetch("/vtubers");
+      const data = await res.json();
+      const tbody = document.querySelector("#vtuberTable tbody");
+      tbody.innerHTML = "";
+      data.forEach((v, i) => {
+        const row = `
+          <tr onclick="location.href='/frontend/vtuber.html?id=${v.id}'">
+            <td>${i + 1}</td>
+            <td>${v.name}</td>
+            <td>${v.rating}</td>
+            <td>${v.description}</td>
+          </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+    loadVtubers();
+  </script>
+</body>
+</html>

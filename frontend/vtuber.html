@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalle Vtuber</title>
+  <link rel="stylesheet" href="/frontend/style.css">
+</head>
+<body>
+  <header>
+    <h1>Detalle de Vtuber 🌸</h1>
+    <a href="/frontend/index.html">← Volver al ranking</a>
+  </header>
+
+  <section id="vtuberDetail"></section>
+
+  <script>
+    async function loadVtuber() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const res = await fetch("/vtubers");
+      const data = await res.json();
+      const vtuber = data.find(v => v.id == id);
+      const detail = document.getElementById("vtuberDetail");
+      if (vtuber) {
+        detail.innerHTML = `
+          <h2>${vtuber.name}</h2>
+          <p>⭐ Rating: ${vtuber.rating}</p>
+          <p>${vtuber.description}</p>
+        `;
+      } else {
+        detail.innerHTML = "<p>Vtuber no encontrada ❌</p>";
+      }
+    }
+    loadVtuber();
+  </script>
+</body>
+</html>

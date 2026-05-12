@@ -1,0 +1,11 @@
+CREATE TABLE vtubers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    rating INTEGER NOT NULL,
+    description TEXT
+);
+
+INSERT INTO vtubers (name, rating, description) VALUES
+("Kizuna AI", 95, "La pionera de los vtubers"),
+("Gawr Gura", 90, "Tiburoncita de Hololive"),
+("Usada Pekora", 85, "Conejita traviesa de Hololive");
